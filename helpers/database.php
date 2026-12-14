@@ -8,7 +8,7 @@ class Database
     {
         // Kredensial hosting dari config.local.php; tanpa file itu = MySQL lokal XAMPP.
         $cfg=is_file(__DIR__.'/../config.local.php') ? require __DIR__.'/../config.local.php' : [];
-        $cfg+=['host'=>'localhost','port'=>3306,'dbname'=>'swaply','user'=>'root','pass'=>'SHABRI142007'];
+        $cfg+=['host'=>'localhost','port'=>3306,'dbname'=>'swaply','user'=>'root','pass'=>''];
         $dsn=sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $cfg['host'], $cfg['port'], $cfg['dbname']);
         try {
             $this->db=new PDO($dsn, $cfg['user'], $cfg['pass'], [
