@@ -45,7 +45,7 @@ Tujuan Swaply adalah menyediakan tempat bagi pengguna untuk menemukan barang yan
 
 - **PHP native** untuk logika aplikasi.
 - **PDO** untuk koneksi dan operasi database dengan prepared statement.
-- **MySQL/MariaDB** sebagai basis data.
+- **MySQL** sebagai basis data.
 - **AdminLTE 4** dan Bootstrap 5 untuk antarmuka.
 - **HTML, CSS, dan JavaScript** untuk tampilan dan interaksi.
 
@@ -62,95 +62,6 @@ Sebelum menjalankan Swaply, siapkan:
 - Browser modern.
 
 Beberapa aset tampilan menggunakan CDN, sehingga koneksi internet mungkin diperlukan agar font, ikon, atau pustaka eksternal dapat dimuat dengan sempurna.
-
-## Cara menjalankan di localhost
-
-### 1. Unduh atau clone repository
-
-```bash
-git clone https://github.com/ShabriAI/swaply.git
-```
-
-Salin folder proyek ke direktori web server. Pada instalasi XAMPP Windows, direktori tersebut biasanya:
-
-```text
-C:\xampp\htdocs\Swaply
-```
-
-Pastikan nama folder proyek sesuai dengan alamat yang akan dibuka di browser.
-
-### 2. Jalankan Apache dan MySQL
-
-Buka XAMPP Control Panel, kemudian jalankan **Apache** dan **MySQL**.
-
-### 3. Buat database
-
-1. Buka `http://localhost/phpmyadmin/`.
-2. Pilih menu **Import**.
-3. Pilih file `Database/swaply.sql` dari folder proyek.
-4. Jalankan proses import.
-
-File SQL tersebut akan membuat database bernama `swaply`, tabel-tabel yang diperlukan, kategori awal, dan beberapa akun serta data contoh.
-
-### 4. Periksa konfigurasi koneksi database
-
-Pengaturan koneksi berada di:
-
-```text
-helpers/database.php
-```
-
-Konfigurasi bawaan untuk lingkungan XAMPP adalah:
-
-```php
-$this->db = new PDO(
-    'mysql:host=localhost;port=3306;dbname=swaply;charset=utf8mb4',
-    'root',
-    '',
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false
-    ]
-);
-```
-
-Jika username, password, host, atau port MySQL di komputermu berbeda, sesuaikan nilai tersebut. Jangan gunakan konfigurasi akun root tanpa password untuk server produksi.
-
-### 5. Siapkan folder upload
-
-Swaply menyimpan foto barang di folder `uploads` pada root proyek. Buat folder tersebut apabila belum tersedia:
-
-```text
-Swaply/
-└── uploads/
-```
-
-Pastikan Apache/PHP memiliki izin untuk menulis file ke folder tersebut. Pertahankan file `.htaccess` di dalam folder `uploads` apabila tersedia agar aturan pembatasan akses file tetap diterapkan pada server Apache.
-
-Pengaturan PHP juga perlu mengizinkan unggahan setidaknya 2 MB (`upload_max_filesize`) dan ukuran POST yang lebih besar dari batas file tersebut (`post_max_size`).
-
-### 6. Buka aplikasi
-
-Akses alamat berikut melalui browser:
-
-```text
-http://localhost/Swaply/
-```
-
-## Akun demo
-
-File `Database/swaply.sql` menyediakan akun contoh berikut untuk pengujian lokal:
-
-| Peran | Username | Password |
-|---|---|---|
-| Admin | `admin` | `password` |
-| Anggota | `rani` | `password` |
-| Anggota | `bima` | `password` |
-
-Akun tersebut hanya untuk demonstrasi lokal. Ganti atau hapus akun demo sebelum aplikasi digunakan pada server yang dapat diakses publik. Jangan menggunakan password yang sama dengan akun pribadi.
-
-Pengguna juga dapat membuat akun anggota baru melalui halaman **Daftar anggota**.
 
 ## Struktur direktori
 
@@ -192,20 +103,6 @@ Swaply menggunakan lima tabel utama:
 | `riwayat` | Menyimpan catatan barter yang diterima. |
 
 Status barang antara lain `menunggu`, `tersedia`, `ditawar`, `sudah_ditukar`, dan `ditolak`. Status tawaran antara lain `menunggu`, `diterima`, `ditolak`, dan `dibatalkan`.
-
-## Keamanan dan catatan penggunaan
-
-Beberapa mekanisme keamanan yang diterapkan dalam proyek ini meliputi:
-
-- Password disimpan menggunakan `password_hash()` dan diverifikasi dengan `password_verify()`.
-- Operasi database menggunakan PDO prepared statement.
-- Form menggunakan token CSRF.
-- Output dinamis di-escape menggunakan `htmlspecialchars()` melalui helper `e()`.
-- Halaman admin dan anggota memeriksa session serta peran pengguna.
-- Foto barang diperiksa berdasarkan ekstensi, MIME, ukuran, dan data gambar sebelum disimpan.
-- Proses penerimaan tawaran menggunakan transaksi database untuk menjaga konsistensi perubahan data.
-
-Mekanisme tersebut bukan pengganti audit keamanan menyeluruh. Sebelum deployment, konfigurasi database, session HTTPS, izin folder upload, akun demo, penanganan error, dan konfigurasi web server harus ditinjau kembali.
 
 ## Pengembang
 
