@@ -6,8 +6,12 @@ class Database
 
     public function __construct()
     {
+        // Kredensial hosting dari config.local.php; tanpa file itu = MySQL lokal XAMPP.
+        $cfg=is_file(__DIR__.'/../config.local.php') ? require __DIR__.'/../config.local.php' : [];
+        $cfg+=['host'=>'localhost','port'=>3306,'dbname'=>'swaply','user'=>'root','pass'=>'SHABRI142007'];
+        $dsn=sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $cfg['host'], $cfg['port'], $cfg['dbname']);
         try {
-            $this->db=new PDO('mysql:host=localhost;port=3306;dbname=swaply;charset=utf8mb4', 'root', '', [
+            $this->db=new PDO($dsn, $cfg['user'], $cfg['pass'], [
                 PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES=>false
@@ -15,7 +19,7 @@ class Database
         } catch (PDOException $e) {
             error_log($e->getMessage());
             http_response_code(500);
-            exit('Koneksi database gagal. Periksa MySQL dan config.php.');
+            exit('Koneksi database gagal. Periksa MySQL dan kredensial database.');
         }
     }
 
