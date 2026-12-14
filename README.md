@@ -4,7 +4,7 @@
 
 Tujuan Swaply adalah menyediakan tempat bagi pengguna untuk menemukan barang yang dibutuhkan, menawarkan barang yang masih layak digunakan, dan mencatat proses barter melalui sistem penawaran.
 
-**Link Website:** [swaply.free.nf/](https://swaply.free.nf/)
+**Link Website:** [swaply.free.nf](https://swaply.free.nf/)
 
 > **Status proyek:** masih dalam tahap pengembangan dan pengujian lokal. Belum ditujukan untuk penggunaan produksi.
 
