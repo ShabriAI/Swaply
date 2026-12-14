@@ -7,7 +7,8 @@ Tujuan Swaply adalah menyediakan tempat bagi pengguna untuk menemukan barang yan
 **Link Website:** [swaply.free.nf/](https://swaply.free.nf/)
 
 > **Status proyek:** masih dalam tahap pengembangan dan pengujian lokal. Belum ditujukan untuk penggunaan produksi.
-> Landing Page: \n
+
+Landing Page: 
 
 
 <img width="1348" height="670" alt="image" src="https://github.com/user-attachments/assets/3b95e3d4-48b5-4c0e-af36-5a3ad1850cd8" />
