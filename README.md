@@ -56,18 +56,6 @@ Landing Page:
 - **AdminLTE 4** dan Bootstrap 5 untuk antarmuka.
 - **HTML, CSS, dan JavaScript** untuk tampilan dan interaksi.
 
-Aplikasi tidak menggunakan framework PHP seperti Laravel.
-
-## Persyaratan
-
-Sebelum menjalankan Swaply, siapkan:
-
-- Web server Apache, misalnya melalui XAMPP.
-- PHP 7.4 atau lebih baru.
-- MySQL atau MariaDB.
-- Ekstensi PHP `PDO`, `pdo_mysql`, `mbstring`, dan `fileinfo`.
-- Browser modern.
-
 Beberapa aset tampilan menggunakan CDN, sehingga koneksi internet mungkin diperlukan agar font, ikon, atau pustaka eksternal dapat dimuat dengan sempurna.
 
 ## Struktur direktori
