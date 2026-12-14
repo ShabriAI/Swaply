@@ -1,6 +1,6 @@
 # Swaply
 
-**Swaply** adalah aplikasi web barter barang yang memungkinkan pengguna menawarkan barang miliknya dan mengajukan pertukaran dengan barang milik pengguna lain. Proyek ini dibuat menggunakan PHP native dan MySQL/MariaDB, dengan tampilan berbasis AdminLTE.
+**Swaply** adalah aplikasi web barter barang yang memungkinkan pengguna menawarkan barang miliknya dan mengajukan pertukaran dengan barang milik pengguna lain. Proyek ini dibuat menggunakan PHP native dan MySQL dengan tampilan berbasis AdminLTE.
 
 Tujuan Swaply adalah menyediakan tempat bagi pengguna untuk menemukan barang yang dibutuhkan, menawarkan barang yang masih layak digunakan, dan mencatat proses barter melalui sistem penawaran.
 
