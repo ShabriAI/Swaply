@@ -62,27 +62,32 @@ Beberapa aset tampilan menggunakan CDN, sehingga koneksi internet mungkin diperl
 
 ```text
 Swaply/
-├── admin/                 # Halaman dan fitur administrator
-├── anggota/               # Halaman dan fitur anggota
+├── admin/                    # Halaman & fitur admin (route.php = dispatcher)
+├── anggota/                  # Halaman & fitur anggota (route.php = dispatcher)
 ├── assets/
-│   ├── css/               # Stylesheet AdminLTE
-│   └── js/                # JavaScript AdminLTE
+│   ├── css/                  # adminlte.css, login.css
+│   └── js/                   # adminlte.js
 ├── Database/
-│   └── swaply.sql         # Struktur database dan data contoh
+│   └── skema.sql             # Struktur tabel (satu-satunya file SQL di repo)
 ├── helpers/
-│   ├── barter.php         # Fungsi pendukung proses barter
-│   ├── database.php       # Class Database dan koneksi PDO
-│   ├── layout.php         # Kerangka tampilan AdminLTE
-│   ├── security.php       # Fungsi keamanan dan validasi umum
-│   ├── tampilan.php       # Komponen tampilan
-│   └── upload.php         # Fungsi pengelolaan foto barang
-├── uploads/               # File foto barang yang diunggah
-├── bootstrap.php          # Inisialisasi session dan konfigurasi aplikasi
-├── config.php             # Memuat helper aplikasi
-├── index.php              # Halaman login
-├── register.php           # Halaman pendaftaran anggota
-├── logout.php             # Proses logout
-└── README.md               # Dokumentasi proyek
+│   ├── barter.php            # Fungsi pendukung proses barter
+│   ├── database.php          # Class Database dan koneksi PDO
+│   ├── layout.php            # Kerangka tampilan AdminLTE
+│   ├── security.php          # Fungsi keamanan dan validasi umum
+│   ├── tampilan.php          # Komponen tampilan
+│   └── upload.php            # Pengelolaan foto barang
+├── uploads/                  # File foto barang yang diunggah
+│   └── .htaccess             # Tolak akses selain foto berformat aman
+├── bootstrap.php             # Inisialisasi session
+├── config.php                # Memuat helper aplikasi
+├── config.local.example.php  # Contoh kredensial database hosting
+├── index.php                 # Halaman login
+├── register.php              # Pendaftaran anggota
+├── logout.php                # Proses logout
+├── panduan.php               # Contoh pemakaian class Database (khusus developer)
+├── .htaccess                 # HTTPS, tolak listing, tolak akses .md/.sql
+├── .gitignore
+└── README.md
 ```
 
 ## Struktur database
