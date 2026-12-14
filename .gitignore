@@ -5,6 +5,7 @@
 # Environment and secrets
 .env
 .env.*
+config.local.php
 
 # Logs
 *.log
@@ -13,4 +14,9 @@
 .DS_Store
 Thumbs.db
 
-/Database
+# Database dump & paket hosting
+/Database/*
+!/Database/skema.sql
+Swaply-hosting.zip
+
+DOKUMENTASI.md
