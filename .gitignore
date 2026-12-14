@@ -1,0 +1,16 @@
+# Uploaded images
+/uploads/*
+!/uploads/.htaccess
+
+# Environment and secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+/Database

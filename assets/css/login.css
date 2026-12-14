@@ -1,0 +1,312 @@
+/*
+ * Halaman masuk & daftar Swaply.
+ * Kartu terpusat: panel perkenalan (navy) + panel formulir (putih).
+ */
+
+.swaply-login-page {
+  --swaply-ink: #141a2e;
+  --swaply-accent: #2f6fed;
+  --swaply-accent-dark: #1d4ed8;
+  --swaply-muted: #6b7280;
+  --swaply-border: #d9dee6;
+
+  margin: 0;
+  min-height: 100vh;
+  background: #f2f3f5;
+  color: var(--swaply-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.swaply-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* safe center: kartu yang lebih tinggi dari layar tetap bisa di-scroll. */
+  justify-content: safe center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* ---------- Kartu ---------- */
+
+.swaply-card {
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  width: min(100%, 880px);
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px -28px rgba(15, 23, 42, 0.5);
+}
+
+/* ---------- Panel perkenalan ---------- */
+
+.swaply-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--swaply-ink);
+  color: #ffffff;
+}
+
+.swaply-brand,
+.swaply-mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.swaply-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #e6e8ee;
+  color: var(--swaply-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.swaply-intro-content {
+  max-width: 26rem;
+}
+
+.swaply-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  color: var(--swaply-accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.swaply-intro h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.swaply-intro h1 span {
+  display: inline;
+  color: inherit;
+}
+
+.swaply-description {
+  max-width: 34ch;
+  margin: 0.85rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.swaply-features {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.swaply-feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.feature-number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e6e8ee;
+  color: var(--swaply-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.swaply-feature h3 {
+  margin: 0 0 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.swaply-feature p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ---------- Panel formulir ---------- */
+
+.swaply-login-section {
+  display: grid;
+  align-content: center;
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: #ffffff;
+}
+
+.swaply-login-card {
+  width: 100%;
+}
+
+.swaply-mobile-brand {
+  display: none;
+  margin-bottom: 1.5rem;
+}
+
+.swaply-login-header h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.swaply-login-header p {
+  margin: 0 0 1.5rem;
+  color: var(--swaply-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.swaply-login-card .alert {
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+.swaply-form-group {
+  margin-bottom: 1rem;
+}
+
+.swaply-form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.swaply-form-group .form-control {
+  padding: 0.55rem 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--swaply-border);
+  border-radius: 8px;
+  box-shadow: none;
+  color: var(--swaply-ink);
+  font-size: 0.85rem;
+}
+
+.swaply-form-group .form-control::placeholder {
+  color: #a3a9b4;
+}
+
+.swaply-form-group .form-control:focus {
+  border-color: var(--swaply-accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.18);
+}
+
+.swaply-form-hint {
+  margin: 0.4rem 0 0;
+  color: #8b929e;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.swaply-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 1rem;
+  background: var(--swaply-accent);
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.swaply-submit:hover {
+  background: var(--swaply-accent-dark);
+}
+
+.swaply-submit:focus-visible {
+  outline: 3px solid rgba(47, 111, 237, 0.4);
+  outline-offset: 2px;
+}
+
+.swaply-register {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: var(--swaply-muted);
+  font-size: 0.78rem;
+}
+
+.swaply-register a {
+  margin-left: 0.25rem;
+  color: var(--swaply-accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.swaply-page-footer {
+  color: #9aa0ab;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 991.98px) {
+  .swaply-page {
+    justify-content: flex-start;
+  }
+
+  .swaply-card {
+    grid-template-columns: 1fr;
+  }
+
+  .swaply-intro {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .swaply-brand,
+  .swaply-features {
+    display: none;
+  }
+
+  .swaply-intro h1 {
+    font-size: 1.3rem;
+  }
+
+  .swaply-description {
+    max-width: none;
+    margin-top: 0.6rem;
+  }
+
+  .swaply-login-section {
+    padding: 1.5rem;
+  }
+
+  .swaply-mobile-brand {
+    display: inline-flex;
+  }
+}
