@@ -16,7 +16,7 @@ Landing Page:
 ## Fitur
 
 ### Anggota
-kjashdjkllkasdlkjas
+
 - Membuat akun dan masuk ke aplikasi.
 - Melihat katalog barang yang tersedia.
 - Mencari dan memfilter barang berdasarkan kata kunci, kategori, dan kondisi.
